@@ -31,6 +31,7 @@ import type * as notify from "../notify.js";
 import type * as orders from "../orders.js";
 import type * as payments from "../payments.js";
 import type * as seed from "../seed.js";
+import type * as sendgrid from "../sendgrid.js";
 import type * as timers from "../timers.js";
 import type * as users from "../users.js";
 
@@ -64,6 +65,7 @@ declare const fullApi: ApiFromModules<{
   orders: typeof orders;
   payments: typeof payments;
   seed: typeof seed;
+  sendgrid: typeof sendgrid;
   timers: typeof timers;
   users: typeof users;
 }>;
