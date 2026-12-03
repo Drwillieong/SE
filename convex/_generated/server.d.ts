@@ -32,6 +32,16 @@ type Env = {
   readonly CONVEX_SITE_URL: string;
   readonly AUTH_GOOGLE_CLIENT_ID: string;
   readonly AUTH_GOOGLE_CLIENT_SECRET: string;
+  readonly MAIL_ENCRYPTION: string | undefined;
+  readonly MAIL_FROM_ADDRESS: string | undefined;
+  readonly MAIL_FROM_NAME: string | undefined;
+  readonly MAIL_HOST: string | undefined;
+  readonly MAIL_MAILER: string | undefined;
+  readonly MAIL_PASSWORD: string | undefined;
+  readonly MAIL_PORT: string | undefined;
+  readonly MAIL_SCHEME: string | undefined;
+  readonly MAIL_USERNAME: string | undefined;
+  readonly SITE_URL: string | undefined;
 };
 
 /**

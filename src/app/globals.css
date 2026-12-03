@@ -2,22 +2,22 @@
 
 :root {
   color-scheme: light;
-  --background: #fbfaf9;
-  --foreground: #22202a;
+  --background: #faf7f8;
+  --foreground: #28232b;
   --surface: #ffffff;
-  --surface-muted: #f5f3f2;
-  --border: #e8e4e3;
-  --muted: #77727d;
-  --primary: #c83f78;
-  --primary-strong: #a92f64;
-  --primary-soft: #fbf0f5;
+  --surface-muted: #f4eff2;
+  --border: #e8dfe4;
+  --muted: #756c75;
+  --primary: #bd3971;
+  --primary-strong: #9e285e;
+  --primary-soft: #f9edf3;
   --success: #267454;
   --warning: #9a681d;
   --danger: #b33e45;
   --info: #356f9b;
   --radius-control: 0.75rem;
   --radius-panel: 1rem;
-  --shadow-panel: 0 1px 2px rgb(35 24 30 / 4%), 0 8px 28px rgb(35 24 30 / 3%);
+  --shadow-panel: 0 1px 2px rgb(47 29 39 / 4%), 0 12px 32px rgb(90 48 68 / 6%);
   --motion-fast: 140ms;
 }
 
@@ -47,6 +47,16 @@
 
 html { scroll-behavior: smooth; }
 body { min-height: 100%; background: var(--background); color: var(--foreground); font-family: var(--font-inter), Arial, sans-serif; }
+.workspace-canvas {
+  background:
+    radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 34rem),
+    var(--background);
+}
+.workspace-card {
+  border-color: var(--border);
+  box-shadow: var(--shadow-panel);
+}
+.dark .workspace-card { box-shadow: 0 1px 2px rgb(0 0 0 / 16%), 0 12px 32px rgb(0 0 0 / 12%); }
 ::selection { background: color-mix(in srgb, var(--primary) 20%, white); }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 65%, white); outline-offset: 2px; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }

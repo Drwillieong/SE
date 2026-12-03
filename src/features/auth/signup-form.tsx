@@ -35,13 +35,19 @@ export function SignupForm() {
       if (result.success) {
         setMessage("Check your email for a verification link. Open it in this browser to finish creating your account.");
       } else {
-        setError(result.userError.error === "EMAIL_TAKEN"
-          ? "An account with this email already exists. Log in or use a different email."
-          : result.userError.error === "RATE_LIMITED"
-            ? "Too many attempts. Please wait before trying again."
-            : result.userError.error === "PASSWORD_TOO_SHORT"
-              ? "Choose a longer password."
-              : "Please check your details and try again.");
+        const cause = "cause" in result.userError ? result.userError.cause : undefined;
+        const causeMessage = cause instanceof Error ? cause.message : "";
+        const emailSetupMissing = /MAIL_MAILER|MAIL_HOST|MAIL_PORT|MAIL_USERNAME|MAIL_PASSWORD|MAIL_FROM_ADDRESS|MAIL_SCHEME|MAIL_ENCRYPTION/.test(causeMessage);
+
+        setError(emailSetupMissing
+          ? "Account creation is unavailable because email verification isn’t configured. Please contact the shop administrator."
+          : result.userError.error === "EMAIL_TAKEN"
+            ? "An account with this email already exists. Log in or use a different email."
+            : result.userError.error === "RATE_LIMITED"
+              ? "Too many attempts. Please wait before trying again."
+              : result.userError.error === "PASSWORD_TOO_SHORT"
+                ? "Choose a longer password."
+                : "We couldn’t create your account. Please try again or contact the shop administrator.");
       }
     } catch {
       setError("Unable to create your account right now. Check your connection and try again.");

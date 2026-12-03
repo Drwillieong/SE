@@ -6,8 +6,8 @@ import { requirePageRole } from "@/lib/page-guard";
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   await requirePageRole(["staff", "admin"]);
-  return <div className="min-h-screen md:grid md:grid-cols-[232px_minmax(0,1fr)]">
-    <aside className="hidden border-r border-slate-200 bg-white px-4 py-6 md:block dark:border-white/10 dark:bg-slate-950">
+  return <div className="workspace-canvas min-h-screen md:grid md:grid-cols-[232px_minmax(0,1fr)]">
+    <aside className="hidden border-r border-slate-200 bg-white/70 px-4 py-6 backdrop-blur-sm md:block dark:border-white/10 dark:bg-slate-950">
       <Link href="/admin" className="flex items-center gap-2 px-2 font-heading text-lg font-extrabold tracking-tight"><span className="grid size-8 place-items-center rounded-lg bg-pink-600 text-sm text-white">WI</span><span>Wash It <span className="text-pink-600">Izzy</span></span></Link>
       <p className="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[.15em] text-slate-400">Shop workspace</p>
       <AdminNavigation />

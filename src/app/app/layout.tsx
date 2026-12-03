@@ -13,7 +13,7 @@ export default async function CustomerLayout({
   await requirePageRole(["customer"], true);
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] pb-20 text-slate-900 md:pb-0 dark:bg-slate-950 dark:text-slate-100">
+    <div className="workspace-canvas min-h-screen pb-20 text-slate-900 md:pb-0 dark:bg-slate-950 dark:text-slate-100">
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
@@ -49,7 +49,7 @@ export default async function CustomerLayout({
       <div className="mx-auto max-w-[1440px] md:grid md:grid-cols-[240px_minmax(0,1fr)]">
 
         {/* Desktop Sidebar */}
-        <aside className="sticky top-[68px] hidden h-[calc(100vh-68px)] border-r border-slate-200/80 bg-white px-5 py-8 md:block dark:border-slate-800 dark:bg-slate-950">
+        <aside className="sticky top-[68px] hidden h-[calc(100vh-68px)] border-r border-slate-200/80 bg-white/70 px-5 py-8 backdrop-blur-sm md:block dark:border-slate-800 dark:bg-slate-950">
 
           <div className="mb-5 px-3">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">

@@ -16,6 +16,7 @@ import type * as auth from "../auth.js";
 import type * as availability from "../availability.js";
 import type * as catalog from "../catalog.js";
 import type * as crons from "../crons.js";
+import type * as emailSender from "../emailSender.js";
 import type * as files from "../files.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_changeStatus from "../lib/changeStatus.js";
@@ -31,7 +32,7 @@ import type * as notify from "../notify.js";
 import type * as orders from "../orders.js";
 import type * as payments from "../payments.js";
 import type * as seed from "../seed.js";
-import type * as sendgrid from "../sendgrid.js";
+import type * as smtp from "../smtp.js";
 import type * as timers from "../timers.js";
 import type * as users from "../users.js";
 
@@ -50,6 +51,7 @@ declare const fullApi: ApiFromModules<{
   availability: typeof availability;
   catalog: typeof catalog;
   crons: typeof crons;
+  emailSender: typeof emailSender;
   files: typeof files;
   "lib/auth": typeof lib_auth;
   "lib/changeStatus": typeof lib_changeStatus;
@@ -65,7 +67,7 @@ declare const fullApi: ApiFromModules<{
   orders: typeof orders;
   payments: typeof payments;
   seed: typeof seed;
-  sendgrid: typeof sendgrid;
+  smtp: typeof smtp;
   timers: typeof timers;
   users: typeof users;
 }>;

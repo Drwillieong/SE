@@ -8,7 +8,7 @@ export const {
   isAuthenticatedNextjs,
   ConvexAuthNextjsServerProvider,
 } = setupConvexAuthNextjs({
-  convexUrl: process.env.NEXT_PUBLIC_CONVEX_URL!,
+  convexUrl: process.env.NEXT_PUBLIC_CONVEX_URL!.replace(/\/+$/, ""),
   refreshSession: api.auth.refreshSession,
   isAuthenticated: api.auth.isAuthenticated,
 });

@@ -5,7 +5,7 @@ import {convexAuthNextjsAccessToken,isAuthenticatedNextjs} from "./convexAuth";
 export async function requirePageRole(roles:readonly ("customer"|"staff"|"admin")[],onboarding=false){
   if(!await isAuthenticatedNextjs())redirect("/login");
   const token=await convexAuthNextjsAccessToken();if(!token)redirect("/login");
-  const client=new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);client.setAuth(token);
+  const client=new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!.replace(/\/+$/,""));client.setAuth(token);
   const current=await client.query(api.users.me,{});if(!current)redirect("/login");
   if(!current.user.role||!roles.includes(current.user.role))redirect(current.user.role==="staff"||current.user.role==="admin"?"/admin":"/app");
   if(onboarding&&current.user.role==="customer"&&(!current.profile?.phone||current.addresses.length===0))redirect("/onboarding");
@@ -14,6 +14,6 @@ export async function requirePageRole(roles:readonly ("customer"|"staff"|"admin"
 export async function requireSignedInPage(){
   if(!await isAuthenticatedNextjs())redirect("/login");
   const token=await convexAuthNextjsAccessToken();if(!token)redirect("/login");
-  const client=new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);client.setAuth(token);
+  const client=new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!.replace(/\/+$/,""));client.setAuth(token);
   const current=await client.query(api.users.me,{});if(!current)redirect("/login");return current;
 }
