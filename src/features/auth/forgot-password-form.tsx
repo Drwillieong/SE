@@ -30,9 +30,9 @@ export function ForgotPasswordForm() {
 
   return (
     <section aria-labelledby="forgot-password-title">
-      <p className="text-xs font-extrabold tracking-[.15em] text-pink-700 uppercase dark:text-pink-300">We'll help you back in</p>
+      <p className="text-xs font-extrabold tracking-[.15em] text-pink-700 uppercase dark:text-pink-300">We&apos;ll help you back in</p>
       <h1 id="forgot-password-title" className="mt-2 font-heading text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Reset your password</h1>
-      <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Enter the email on your account and we'll send a secure reset link.</p>
+      <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Enter the email on your account and we&apos;ll send a secure reset link.</p>
       <form onSubmit={submit} className="mt-7 grid gap-4" aria-busy={pending}>
         <label htmlFor="recovery-email" className="block text-[13px] font-bold text-slate-800 dark:text-slate-200">Email address
           <span className="relative block"><Mail size={16} aria-hidden="true" className="pointer-events-none absolute top-[18px] left-3.5 text-slate-400" /><input id="recovery-email" name="email" type="email" autoComplete="email" required disabled={pending} value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-pink-400 focus:outline-none focus:ring-4 focus:ring-pink-100 disabled:opacity-60 dark:border-white/10 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-pink-950" /></span>

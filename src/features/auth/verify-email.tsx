@@ -20,7 +20,7 @@
         <section aria-labelledby="verified-title" className="text-center">
           <span className="mx-auto grid size-16 place-items-center rounded-[22px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"><Check size={28} strokeWidth={2.5} /></span>
           <h1 id="verified-title" className="mt-5 font-heading text-[30px] font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Email verified</h1>
-          <p role="status" className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">You're all set. Taking you to your account setup...</p>
+          <p role="status" className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">You&apos;re all set. Taking you to your account setup...</p>
           <Link href="/onboarding" className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-pink-700 px-5 text-sm font-extrabold text-white transition hover:bg-pink-800 dark:bg-pink-600 dark:hover:bg-pink-500">Continue <ArrowRight size={17} /></Link>
         </section>
       );

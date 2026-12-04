@@ -28,7 +28,9 @@ export function LoginForm() {
     try {
       const result = await emailAuth.signIn({ email, password });
       if (result.status === "complete") {
-        router.replace("/app");
+        // Let the protected workspace layout route customers back to /app.
+        // Admin and staff accounts can enter their workspace directly.
+        router.replace("/admin");
       } else {
         setError(result.userError.error === "INVALID_CREDENTIALS"
           ? "Email or password is incorrect. Check your details and try again."

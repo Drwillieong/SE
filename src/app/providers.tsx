@@ -1,4 +1,4 @@
-"use client";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "@/components/shared/theme-provider";
-export function Providers({children}:{children:ReactNode}){return <ThemeProvider>{children}</ThemeProvider>}
+export function Providers({ children }: { children: ReactNode }) {
+  return children;
+}

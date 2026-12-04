@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Activity, Archive, CalendarDays, ClipboardList, Settings, Users } from "lucide-react";
@@ -14,12 +15,30 @@ const links = [
 
 export function AdminNavigation({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
-  return <nav aria-label="Shop management" className={compact ? "flex gap-1.5" : "grid gap-1.5"}>
-    {links.map(({ label, href, icon: Icon }) => {
-      const active = href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-      return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 text-xs font-semibold transition sm:text-sm ${active ? "bg-pink-50 text-pink-800 dark:bg-pink-500/10 dark:text-pink-200" : "text-slate-600 hover:bg-slate-50 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/5"}`}>
-        <Icon size={16} strokeWidth={1.8}/>{label}{active && !compact && <span className="ml-auto size-1.5 rounded-full bg-pink-600"/>}
-      </Link>;
-    })}
-  </nav>;
+
+  return (
+    <nav aria-label="Shop management" className={compact ? "flex min-w-max gap-2" : "grid gap-1.5"}>
+      {links.map(({ label, href, icon: Icon }) => {
+        const active = href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={compact
+              ? `group inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-bold transition ${active ? "border-[#E7C2CC] bg-[#F7ECEF] text-[#8E4259]" : "border-transparent bg-white/65 text-[#77727A] hover:border-[#E8E4E1] hover:bg-white hover:text-[#303039]"}`
+              : `group flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active ? "bg-[#F7ECEF] text-[#8E4259]" : "text-[#68636B] hover:bg-white/75 hover:text-[#303039]"}`}
+          >
+            <span className={compact
+              ? `grid size-6 place-items-center rounded-lg ${active ? "text-[#A94F69]" : "text-[#918A90] group-hover:text-[#A94F69]"}`
+              : `grid size-8 place-items-center rounded-lg transition ${active ? "bg-white text-[#A94F69] shadow-sm" : "text-[#918A90] group-hover:bg-white group-hover:text-[#A94F69]"}`}>
+              <Icon size={compact ? 15 : 17} strokeWidth={1.9}/>
+            </span>
+            {label}
+            {active && !compact && <span className="ml-auto size-1.5 rounded-full bg-[#D9829A]"/>}
+          </Link>
+        );
+      })}
+    </nav>
+  );
 }

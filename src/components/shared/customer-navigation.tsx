@@ -1,20 +1,43 @@
-﻿"use client";
+"use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, Home, UserRound, WashingMachine, Clock3 } from "lucide-react";
+import { ClipboardList, Clock3, Home, UserRound, WashingMachine } from "lucide-react";
+
 const links = [
   { label: "Home", href: "/app", icon: Home },
-  { label: "Book", href: "/app/book", icon: WashingMachine },
+  { label: "Book a pickup", shortLabel: "Book", href: "/app/book", icon: WashingMachine },
   { label: "Orders", href: "/app/orders", icon: ClipboardList },
   { label: "History", href: "/app/history", icon: Clock3 },
   { label: "Profile", href: "/app/profile", icon: UserRound },
 ];
-export function CustomerNavigation({ mobile = false }: { mobile?: boolean }) {
+
+export function CustomerNavigation({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
-  return <nav aria-label="Customer" className={mobile ? "grid grid-cols-5" : "grid gap-1.5"}>
-    {links.map(({ label, href, icon: Icon }) => {
-      const active = href === "/app" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-      return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={mobile ? `flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-semibold ${active ? "text-pink-700 dark:text-pink-300" : "text-slate-500"}` : `flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold ${active ? "bg-pink-50 text-pink-800 dark:bg-pink-500/10 dark:text-pink-200" : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5"}`}><Icon size={18} strokeWidth={1.8}/>{label}</Link>;
-    })}
-  </nav>;
+
+  return (
+    <nav aria-label="Customer" className={compact ? "flex min-w-max gap-2" : "grid gap-1.5"}>
+      {links.map(({ label, shortLabel, href, icon: Icon }) => {
+        const active = href === "/app" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={compact
+              ? `group inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-bold transition ${active ? "border-[#E7C2CC] bg-[#F7ECEF] text-[#8E4259]" : "border-transparent bg-white/65 text-[#77727A] hover:border-[#E8E4E1] hover:bg-white hover:text-[#303039]"}`
+              : `group flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${active ? "bg-[#F7ECEF] text-[#8E4259]" : "text-[#68636B] hover:bg-white/75 hover:text-[#303039]"}`}
+          >
+            <span className={compact
+              ? `grid size-6 place-items-center rounded-lg ${active ? "text-[#A94F69]" : "text-[#918A90] group-hover:text-[#A94F69]"}`
+              : `grid size-8 place-items-center rounded-lg transition ${active ? "bg-white text-[#A94F69] shadow-sm" : "text-[#918A90] group-hover:bg-white group-hover:text-[#A94F69]"}`}>
+              <Icon size={compact ? 15 : 17} strokeWidth={1.9}/>
+            </span>
+            {compact ? shortLabel ?? label : label}
+            {active && !compact && <span className="ml-auto size-1.5 rounded-full bg-[#D9829A]"/>}
+          </Link>
+        );
+      })}
+    </nav>
+  );
 }

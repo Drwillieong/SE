@@ -1,23 +1,14 @@
-﻿import Link from "next/link";
-import { ArrowRight, Check, Clock3, Droplets, PackageCheck, Shirt, Sparkles, Truck, WashingMachine } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, Check, Clock3, Droplets, Heart, MapPin, PackageCheck, ShieldCheck, Shirt, Sparkles, Truck, WashingMachine } from "lucide-react";
 import { Money } from "@/components/shared/money";
 import { DeliveryChecker } from "@/components/marketing/delivery-checker";
 import { ServiceCatalog } from "@/components/marketing/service-catalog";
 
 const steps = [
-  { icon: Sparkles, title: "Pickup and check", text: "We begin with a thorough check, including pockets." },
-  { icon: WashingMachine, title: "Washed your way", text: "We follow your preferences and care for every item." },
-  { icon: PackageCheck, title: "Delivered folded", text: "We deliver your laundry, fresh and perfectly folded." },
+  { icon: Truck, title: "We pick it up", text: "Choose a pickup time that works for you. We’ll come right to your door." },
+  { icon: WashingMachine, title: "We care for it", text: "Your laundry is checked, washed, dried, and folded with care." },
+  { icon: PackageCheck, title: "Fresh, back home", text: "Track every step, then get your clothes back ready to wear." },
 ];
-
-const tracker = [
-  { label: "Pickup confirmed", time: "9:00 AM", state: "done" },
-  { label: "Sorted and checked", time: "10:15 AM", state: "done" },
-  { label: "Washing and drying", time: "In progress", state: "now" },
-  { label: "Folded and packed", time: "Next", state: "todo" },
-  { label: "Delivered to your door", time: "Tomorrow", state: "todo" },
-] as const;
-
 const faqs = [
   ["How long does laundry take?", "Most orders are ready in 24–48 hours."],
   ["How much does it cost?", "Wash, dry and fold starts at ₱179 per load. Final pricing can depend on the service and laundry weight."],
@@ -25,191 +16,77 @@ const faqs = [
   ["How can I pay?", "Pay with cash or GCash."],
 ];
 
-const eyebrow = "text-sm font-bold text-pink-700 dark:text-pink-300";
-const h2 = "mt-2 font-heading text-3xl font-extrabold tracking-[-.03em] text-slate-950 sm:text-4xl dark:text-white";
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-700";
-
 export default function Home() {
-  return (
-    <main className="overflow-hidden bg-white text-slate-900 dark:bg-[#151419] dark:text-slate-100">
-      <style>{`
-        @keyframes izzy-fill { from { transform: scaleY(0) } to { transform: scaleY(1) } }
-        @keyframes izzy-pulse { 0% { box-shadow: 0 0 0 0 rgba(219,39,119,.45) } 100% { box-shadow: 0 0 0 10px rgba(219,39,119,0) } }
-        .izzy-fill { transform-origin: top; animation: izzy-fill 1.4s cubic-bezier(.2,.7,.2,1) .3s both }
-        .izzy-pulse { animation: izzy-pulse 1.8s ease-out infinite }
-        @media (prefers-reduced-motion: reduce) { .izzy-fill, .izzy-pulse { animation: none } }
-      `}</style>
+  return <main className="overflow-hidden bg-[#F9F6F3] text-[#303039]">
+    <header className="sticky top-0 z-30 border-b border-[#E8E4E1] bg-[#F9F6F3]/95 backdrop-blur-xl">
+      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12" aria-label="Main navigation">
+        <Link href="/" className="flex items-center gap-3" aria-label="Wash It Izzy home">
+          <span className="grid size-10 place-items-center rounded-2xl bg-[#D9829A] text-[#303039]"><Droplets size={20}/></span>
+          <span className="font-heading text-lg font-extrabold tracking-[-.04em]">Wash It <span className="text-[#A94F69]">Izzy</span></span>
+        </Link>
+        <div className="hidden items-center gap-8 text-sm font-semibold text-[#68636B] md:flex">
+          <a href="#services" className="hover:text-[#A94F69]">Services</a><a href="#how-it-works" className="hover:text-[#A94F69]">How it works</a><a href="#delivery" className="hover:text-[#A94F69]">Delivery areas</a><a href="#faq" className="hover:text-[#A94F69]">FAQs</a>
+        </div>
+        <div className="flex items-center gap-2 sm:gap-4"><Link href="/login" className="rounded-xl px-3 py-2 text-sm font-bold hover:bg-white">Log in</Link><Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#D9829A] px-4 text-sm font-extrabold text-[#303039] shadow-sm hover:bg-[#CB738B] sm:px-5">Book a pickup <ArrowRight size={16}/></Link></div>
+      </nav>
+    </header>
 
-      {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-[#151419]/90">
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-          <Link href="/" className={`flex items-center gap-2 font-heading text-lg font-extrabold tracking-tight ${focus}`}>
-            <span className="grid size-9 place-items-center rounded-xl bg-pink-700 text-white"><Droplets size={19} aria-hidden="true" /></span>
-            Wash It <span className="-ml-1.5 text-pink-700 dark:text-pink-300">Izzy</span>
-          </Link>
-          <div className="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex dark:text-slate-300">
-            {[["#how-it-works", "How it works"], ["#services", "Services"], ["#delivery", "Delivery"], ["#faq", "FAQs"]].map(([href, label]) => (
-              <a key={href} href={href} className="transition hover:text-pink-700 dark:hover:text-pink-300">{label}</a>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <Link className="rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-slate-100 dark:hover:bg-white/5" href="/login">Log in</Link>
-            <Link className={`inline-flex items-center gap-1.5 rounded-lg bg-pink-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pink-800 ${focus}`} href="/signup">
-              Book a pickup <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </nav>
-      </header>
-
-      {/* Hero */}
-      <section className="relative">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-0 h-full bg-gradient-to-b from-pink-50 via-white to-white dark:from-pink-950/30 dark:via-[#151419] dark:to-[#151419]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.05fr_.95fr] md:py-20 lg:px-8">
-          <div className="max-w-xl">
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-bold text-emerald-800 shadow-sm dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
-              <Truck size={15} aria-hidden="true" /> Free pickup and delivery on 2+ loads
-            </span>
-            <h1 className="font-heading text-[2.6rem] leading-[1.04] font-extrabold tracking-[-.045em] text-slate-950 sm:text-6xl lg:text-[4.2rem] dark:text-white">
-              Laundry day, made lovely.
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 dark:text-slate-300">
-              Fresh, folded laundry without the fuss. We pick up from your doorstep in Calamba and bring it back ready to wear.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/signup" className={`inline-flex items-center gap-2 rounded-xl bg-pink-700 px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_24px_-12px_rgba(190,24,93,.7)] transition hover:-translate-y-0.5 hover:bg-pink-800 ${focus}`}>
-                Schedule a pickup <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <a href="#services" className={`rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 transition hover:border-pink-300 hover:text-pink-800 dark:border-white/15 dark:bg-white/5 dark:text-white ${focus}`}>
-                Explore services
-              </a>
-            </div>
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-slate-200 pt-6 dark:border-white/10">
-              <div><dt className="text-xs text-slate-500 dark:text-slate-400">Starting at</dt><dd className="mt-1 font-heading text-lg font-extrabold"><Money cents={17900} /><span className="text-xs font-medium text-slate-500"> / load</span></dd></div>
-              <div><dt className="text-xs text-slate-500 dark:text-slate-400">Turnaround</dt><dd className="mt-1 flex items-center gap-1.5 font-heading text-lg font-extrabold"><Clock3 size={16} className="text-sky-700 dark:text-sky-300" aria-hidden="true" />24–48 hrs</dd></div>
-              <div><dt className="text-xs text-slate-500 dark:text-slate-400">Pickup from</dt><dd className="mt-1 font-heading text-lg font-extrabold">₱30</dd></div>
-            </dl>
-          </div>
-
-          {/* Order tracker */}
-          <div className="relative mx-auto w-full max-w-md">
-            <div aria-hidden="true" className="absolute -inset-4 -z-0 rounded-[2rem] bg-pink-200/50 blur-2xl dark:bg-pink-700/20" />
-            <div className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_30px_70px_-40px_rgba(48,34,43,.55)] dark:border-white/10 dark:bg-slate-900">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Example order</p>
-                  <h2 className="mt-0.5 font-heading text-xl font-extrabold">Your laundry, handled</h2>
-                </div>
-                <span className="grid size-11 place-items-center rounded-2xl bg-pink-50 text-pink-700 dark:bg-pink-500/10 dark:text-pink-300"><Shirt size={21} aria-hidden="true" /></span>
-              </div>
-              <ol className="relative mt-7 grid gap-6">
-                <span aria-hidden="true" className="absolute top-3 bottom-3 left-[13px] w-0.5 bg-slate-200 dark:bg-white/10" />
-                <span aria-hidden="true" className="izzy-fill absolute top-3 left-[13px] h-[44%] w-0.5 bg-pink-600" />
-                {tracker.map((item) => (
-                  <li key={item.label} className="relative flex items-center gap-4" aria-current={item.state === "now" ? "step" : undefined}>
-                    <span className={`relative z-10 grid size-7 shrink-0 place-items-center rounded-full border-2 ${
-                      item.state === "done" ? "border-pink-600 bg-pink-600 text-white"
-                      : item.state === "now" ? "izzy-pulse border-pink-600 bg-white text-pink-700 dark:bg-slate-900"
-                      : "border-slate-200 bg-white text-transparent dark:border-white/15 dark:bg-slate-900"}`}>
-                      {item.state === "done" ? <Check size={14} strokeWidth={3} aria-hidden="true" /> : item.state === "now" ? <span className="size-2.5 rounded-full bg-pink-600" /> : <span className="size-2" />}
-                    </span>
-                    <span className="flex flex-1 items-baseline justify-between gap-3">
-                      <span className={`text-sm ${item.state === "todo" ? "text-slate-500 dark:text-slate-400" : "font-bold text-slate-900 dark:text-white"}`}>{item.label}</span>
-                      <span className={`text-xs ${item.state === "now" ? "font-bold text-pink-700 dark:text-pink-300" : "text-slate-500 dark:text-slate-400"}`}>{item.time}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+    <section className="relative isolate">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_15%,#EAD5DB_0%,transparent_35%),linear-gradient(110deg,#F9F6F3_44%,#F1EAE4_100%)]"/>
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-[.95fr_1.05fr] md:gap-10 md:py-20 lg:px-12 lg:py-24">
+        <div className="max-w-xl">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D9D5C8] bg-white/75 px-3.5 py-2 text-xs font-bold text-[#5C6B55]"><MapPin size={14}/> Thoughtful laundry care in Calamba</p>
+          <h1 className="font-heading text-[2.7rem] leading-[1.04] font-extrabold tracking-[-.055em] sm:text-6xl lg:text-[4.45rem]">Laundry day,<br/><span className="text-[#A94F69]">made lovely.</span></h1>
+          <p className="mt-6 max-w-lg text-base leading-7 text-[#68636B] sm:text-lg sm:leading-8">Fresh, folded laundry without the fuss. We pick up from your doorstep and bring everything back ready to wear.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="inline-flex min-h-13 items-center gap-2 rounded-xl bg-[#D9829A] px-6 text-sm font-extrabold text-[#303039] shadow-[0_12px_24px_-14px_rgba(169,79,105,.65)] hover:-translate-y-0.5 hover:bg-[#CB738B]">Book a laundry service <ArrowRight size={17}/></Link><a href="#services" className="inline-flex min-h-13 items-center gap-2 rounded-xl border border-[#D7D1CD] bg-white/70 px-6 text-sm font-bold hover:border-[#D9829A]">Explore services <ArrowDown size={16}/></a></div>
+          <div className="mt-10 grid max-w-md grid-cols-3 gap-3 border-t border-[#DCD5D1] pt-6">
+            <div><p className="text-xs text-[#77727A]">Wash & fold</p><p className="mt-1 font-heading text-xl font-extrabold"><Money cents={17900}/><span className="text-xs font-semibold text-[#77727A]"> / load</span></p></div>
+            <div><p className="text-xs text-[#77727A]">Turnaround</p><p className="mt-1 flex items-center gap-1.5 font-heading text-lg font-extrabold"><Clock3 size={16} className="text-[#71836A]"/>24–48 hrs</p></div>
+            <div><p className="text-xs text-[#77727A]">Pickup from</p><p className="mt-1 font-heading text-xl font-extrabold">₱30</p></div>
           </div>
         </div>
-      </section>
-
-      {/* How it works */}
-      <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className={eyebrow}>Simple as one, two, clean</p>
-          <h2 className={h2}>More weekend. Less laundry.</h2>
-        </div>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, text }, index) => (
-            <li key={title} className="relative rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/[.03]">
-              <div className="flex items-center justify-between">
-                <span className="grid size-12 place-items-center rounded-2xl bg-pink-50 text-pink-700 dark:bg-pink-500/10 dark:text-pink-300"><Icon size={22} aria-hidden="true" /></span>
-                <span className="font-heading text-4xl font-extrabold text-pink-100 dark:text-white/10" aria-hidden="true">{index + 1}</span>
-              </div>
-              <h3 className="mt-5 font-heading text-lg font-extrabold">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="border-y border-slate-200 bg-slate-50/70 py-16 dark:border-white/10 dark:bg-white/[.02]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className={eyebrow}>A little care goes a long way</p>
-              <h2 className={h2}>Find your fresh</h2>
+        <div className="relative mx-auto w-full max-w-[600px] md:ml-auto">
+          <div className="absolute -inset-5 rounded-[2.5rem] bg-[#D9829A]/20 blur-2xl"/>
+          <div className="relative overflow-hidden rounded-[2rem] border-[8px] border-white shadow-[0_28px_70px_-38px_rgba(48,48,57,.42)]">
+            <div role="img" aria-label="Freshly folded laundry ready for pickup" className="min-h-[340px] bg-cover bg-center sm:min-h-[450px]" style={{backgroundImage:"linear-gradient(180deg,transparent 50%,rgba(35,38,33,.7)),url(https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=1400&q=85)"}}>
+              <div className="flex min-h-[340px] items-end p-5 sm:min-h-[450px] sm:p-8"><div className="max-w-xs text-white"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-xs font-bold backdrop-blur"><Sparkles size={14}/> A little more care</span><p className="mt-3 font-heading text-2xl font-extrabold leading-tight sm:text-3xl">Your week, with one less thing to worry about.</p></div></div>
             </div>
-            <p className="max-w-md text-sm leading-6 text-slate-600 dark:text-slate-300">Thoughtful laundry care for everyday favorites and special pieces alike.</p>
           </div>
-          <ServiceCatalog />
+          <div className="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-[#E8E4E1] bg-white p-3.5 shadow-xl sm:-left-8 sm:p-4"><span className="grid size-10 place-items-center rounded-xl bg-[#EAF0E7] text-[#5C6B55]"><Check size={20}/></span><span><span className="block text-xs text-[#77727A]">Pickup to delivery</span><strong className="text-sm">Tracked with care</strong></span></div>
+          <div className="absolute -right-2 top-8 hidden rounded-2xl border border-white/80 bg-white/90 p-4 shadow-lg backdrop-blur sm:block"><Heart size={19} className="text-[#A94F69]"/><p className="mt-2 text-xs font-bold">Care in every fold</p></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Delivery */}
-      <section id="delivery" className="bg-[#2a1226] py-16 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:items-center lg:px-8">
+    <section className="border-y border-[#E8E4E1] bg-white/65"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-6 text-sm sm:grid-cols-4 sm:px-8 lg:px-12"><div className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-[#F7ECEF] text-[#A94F69]"><ShieldCheck size={18}/></span><span className="font-semibold">Careful handling</span></div><div className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-[#EEF1EB] text-[#5C6B55]"><Clock3 size={18}/></span><span className="font-semibold">24–48 hour service</span></div><div className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-[#F7ECEF] text-[#A94F69]"><Truck size={18}/></span><span className="font-semibold">Doorstep pickup</span></div><div className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-[#EEF1EB] text-[#5C6B55]"><Shirt size={18}/></span><span className="font-semibold">Fresh, folded return</span></div></div></section>
+
+    <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <div className="max-w-xl"><p className="text-sm font-extrabold text-[#A94F69]">A simple routine</p><h2 className="mt-2 font-heading text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">More time for the good stuff.</h2><p className="mt-3 text-sm leading-6 text-[#68636B]">From your first booking to your next fresh outfit, we keep it easy.</p></div>
+      <ol className="mt-9 grid gap-4 md:grid-cols-3">{steps.map(({icon:Icon,title,text},i)=><li key={title} className="rounded-2xl border border-[#E8E4E1] bg-white p-6"><div className="flex items-center justify-between"><span className="grid size-12 place-items-center rounded-2xl bg-[#F7ECEF] text-[#A94F69]"><Icon size={22}/></span><span className="font-heading text-4xl font-extrabold text-[#EAD5DB]">0{i+1}</span></div><h3 className="mt-5 font-heading text-lg font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#68636B]">{text}</p></li>)}</ol>
+    </section>
+
+    <section id="services" className="border-y border-[#E8E4E1] bg-[#F2ECE7] py-16 sm:py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-extrabold text-[#A94F69]">Laundry, your way</p><h2 className="mt-2 font-heading text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">Find your fresh.</h2></div><p className="max-w-md text-sm leading-6 text-[#68636B]">Everyday laundry care and help for the pieces that need a little extra attention.</p></div><ServiceCatalog/></div></section>
+
+    <section id="delivery" className="bg-[#E7ECE3] py-16 sm:py-20"><div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-2 md:items-center lg:px-12"><div><p className="text-sm font-extrabold text-[#5C6B55]">At your doorstep</p><h2 className="mt-2 max-w-lg font-heading text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">Easy pickup around Calamba.</h2><p className="mt-4 max-w-lg text-base leading-7 text-[#555B54]">Pickup and delivery starts at ₱30. Get delivery on us when you book two or more loads in select areas.</p></div><div className="rounded-3xl border border-white/80 bg-white p-2 shadow-[0_20px_55px_-36px_rgba(48,48,57,.28)] sm:p-3"><DeliveryChecker/></div></div></section>
+
+    <section id="faq" className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20"><div className="text-center"><p className="text-sm font-extrabold text-[#A94F69]">Good to know</p><h2 className="mt-2 font-heading text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">A few fresh answers.</h2></div><div className="mt-9 grid gap-3">{faqs.map(([q,a])=><details key={q} className="group rounded-2xl border border-[#E8E4E1] bg-white px-5 py-4 open:border-[#E8C7D0] open:bg-[#FCF7F8]"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold marker:content-none">{q}<span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#F1DEE3] text-lg text-[#A94F69] transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-prose text-sm leading-6 text-[#68636B]">{a}</p></details>)}</div></section>
+
+    <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12" aria-labelledby="closing-cta-title">
+      <div className="relative isolate flex flex-col items-start justify-between gap-7 overflow-hidden rounded-[2rem] border border-[#E4C0CA] bg-[#EAD5DB] px-6 py-8 sm:px-10 sm:py-10 md:flex-row md:items-center md:px-12">
+        <div aria-hidden="true" className="absolute -right-16 -top-28 -z-10 size-72 rounded-full border border-white/60 sm:-right-8 sm:-top-36 sm:size-96" />
+        <div aria-hidden="true" className="absolute -right-1 -top-20 -z-10 size-56 rounded-full border border-white/50 sm:right-12 sm:-top-24" />
+        <div className="flex items-start gap-4 sm:items-center sm:gap-5">
+          <span className="hidden size-14 shrink-0 place-items-center rounded-2xl bg-white/70 text-[#A94F69] sm:grid"><Sparkles size={24}/></span>
           <div>
-            <p className="text-sm font-bold text-pink-300">At your doorstep</p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-[-.03em] sm:text-4xl">Easy pickup across Calamba</h2>
-            <p className="mt-4 max-w-lg text-base leading-7 text-pink-50/80">Pickup and delivery starts at ₱30. Get delivery on us when you book two or more loads in select areas.</p>
+            <p className="text-sm font-extrabold text-[#8E4259]">A fresher week starts here</p>
+            <h2 id="closing-cta-title" className="mt-2 max-w-xl font-heading text-2xl font-extrabold tracking-[-.04em] text-[#303039] sm:text-3xl">Ready to leave laundry to us?</h2>
+            <p className="mt-2 text-sm leading-6 text-[#62565B] sm:text-base">Create an account and book your first pickup in minutes.</p>
           </div>
-          <div className="rounded-2xl bg-white p-5 text-slate-900 shadow-2xl sm:p-6 dark:bg-slate-900 dark:text-white"><DeliveryChecker /></div>
         </div>
-      </section>
+        <Link href="/signup" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-[#D9829A] px-6 text-sm font-extrabold text-[#303039] shadow-[0_10px_22px_-14px_rgba(142,66,89,.6)] transition hover:-translate-y-0.5 hover:bg-[#CB738B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E4259]">Book your pickup <ArrowRight size={17}/></Link>
+      </div>
+    </section>
 
-      {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <div className="text-center">
-          <p className={eyebrow}>Good to know</p>
-          <h2 className={h2}>A few fresh answers</h2>
-        </div>
-        <div className="mt-9 grid gap-3">
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 transition open:border-pink-200 open:bg-pink-50/50 dark:border-white/10 dark:bg-white/[.03] dark:open:border-pink-500/30 dark:open:bg-pink-500/5">
-              <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded font-semibold marker:content-none ${focus}`}>
-                {q}
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-pink-100 text-lg leading-none text-pink-700 transition group-open:rotate-45 dark:bg-pink-500/15 dark:text-pink-300" aria-hidden="true">+</span>
-              </summary>
-              <p className="mt-3 max-w-prose text-sm leading-6 text-slate-600 dark:text-slate-300">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* Closing call to action */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-pink-700 px-7 py-10 text-white sm:flex-row sm:items-center sm:px-12 dark:bg-pink-800">
-          <div>
-            <h2 className="font-heading text-2xl font-extrabold tracking-[-.03em] sm:text-3xl">Ready for a fresher week?</h2>
-            <p className="mt-2 text-sm text-pink-100 sm:text-base">Create an account and book your first pickup in minutes.</p>
-          </div>
-          <Link href="/signup" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-pink-800 transition hover:-translate-y-0.5 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            Book a pickup <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-7 dark:border-white/10 dark:bg-[#151419]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <Link href="/" className="font-heading text-sm font-extrabold text-slate-900 dark:text-white">Wash It Izzy</Link>
-          <span>Calamba City, Laguna · Hours to be announced</span>
-          <span>© {new Date().getFullYear()} Wash It Izzy</span>
-        </div>
-      </footer>
-    </main>
-  );
+    <footer className="border-t border-[#E8E4E1] bg-white py-8"><div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-xs text-[#77727A] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><Link href="/" className="font-heading text-sm font-extrabold text-[#303039]">Wash It <span className="text-[#A94F69]">Izzy</span></Link><span>Calamba City, Laguna · Hours to be announced</span><div className="flex gap-4"><Link href="/login" className="hover:text-[#A94F69]">Customer login</Link><span>© {new Date().getFullYear()} Wash It Izzy</span></div></div></footer>
+  </main>;
 }
