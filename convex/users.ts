@@ -1,3 +1,4 @@
+import {getAuthUserId} from "@convex-dev/auth/server";
 import {internalMutation,mutation,query} from "./_generated/server";
 import {v} from "convex/values";
 import {components} from "./_generated/api";
@@ -5,8 +6,12 @@ import {requireUser} from "./lib/auth";
 
 const profileValidator=v.object({_id:v.id("customerProfiles"),_creationTime:v.number(),userId:v.optional(v.id("users")),firstName:v.string(),lastName:v.string(),fullName:v.string(),phone:v.string(),email:v.optional(v.string()),notes:v.optional(v.string()),loyaltyPoints:v.number()});
 const addressValidator=v.object({_id:v.id("addresses"),_creationTime:v.number(),customerId:v.id("customerProfiles"),label:v.string(),barangay:v.string(),street:v.string(),blockLot:v.optional(v.string()),landmark:v.optional(v.string()),city:v.string(),isDefault:v.boolean()});
-export const me=query({args:{},returns:v.union(v.null(),v.object({user:v.object({_id:v.id("users"),_creationTime:v.number(),name:v.optional(v.string()),email:v.optional(v.string()),image:v.optional(v.string()),role:v.optional(v.union(v.literal("customer"),v.literal("staff"),v.literal("admin")))}),profile:v.union(v.null(),profileValidator),addresses:v.array(addressValidator)})),handler:async(ctx)=>{
-  const user=await requireUser(ctx),profile=await ctx.db.query("customerProfiles").withIndex("by_user",q=>q.eq("userId",user._id)).unique();
+export const me=query({args:{},returns:v.union(v.null(),v.object({user:v.object({_id:v.id("users"),_creationTime:v.number(),name:v.optional(v.string()),email:v.optional(v.string()),image:v.optional(v.string()),role:v.optional(v.union(v.literal("customer"),v.literal("staff"),v.literal("admin")))}),profile:v.union(v.null(),profileValidator),addresses:v.array(addressValidator)})),  handler:async(ctx)=>{
+  const userId=await getAuthUserId(ctx);
+  if(!userId)return null;
+  const user=await ctx.db.get(userId);
+  if(!user||user.disabledAt!==undefined)return null;
+  const profile=await ctx.db.query("customerProfiles").withIndex("by_user",q=>q.eq("userId",user._id)).unique();
   const addresses=profile?await ctx.db.query("addresses").withIndex("by_customer",q=>q.eq("customerId",profile._id)).take(50):[];
   return {user:{_id:user._id,_creationTime:user._creationTime,name:user.name,email:user.email,image:user.image,role:user.role},profile,addresses};
 }});

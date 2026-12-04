@@ -20,7 +20,9 @@ type CreateArgs={selections:{serviceId:import("./_generated/dataModel").Id<"serv
 async function resolveQuote(ctx:import("./_generated/server").MutationCtx,args:CreateArgs,ignoreOrderId?:import("./_generated/dataModel").Id<"orders">){
   if(args.selections.length===0)throw new Error("Choose at least one service.");
   if(args.selections.some(selection=>!Number.isInteger(selection.quantity)||selection.quantity<1))throw new Error("Service quantities must be positive whole numbers.");
-  if(!args.contact.fullName.trim()||!(/^(?:09\d{9}|\+639\d{9})$/.test(args.contact.phone.replace(/[\s-]/g,""))))throw new Error("Enter a contact name and valid Philippine mobile number.");
+  const phoneDigits=args.contact.phone.replace(/\D/g,"");
+  const isValidPhone=/^(?:09|639|9)\d{9}$/.test(phoneDigits);
+  if(!args.contact.fullName.trim()||!isValidPhone)throw new Error("Enter a contact name and valid Philippine mobile number.");
   const profile=await getCurrentProfile(ctx);
   if(!profile)throw new Error("Complete your customer profile before booking.");
   if(!Number.isInteger(args.loads)||args.loads<1)throw new Error("Select at least one load.");
