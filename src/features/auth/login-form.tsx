@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { useSignInWithEmailPassword } from "@convex-dev/auth/methods/email-password/react";
 import { useSignInWithGoogle, useOauth } from "@convex-dev/auth/methods/google/react";
 import { api } from "../../../convex/_generated/api";
@@ -14,6 +14,8 @@ const labelClass = "block text-[13px] font-bold text-[#A94F69]";
 export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [attempts, setAttempts] = useState(0);
   const [error, setError] = useState("");
   const [googlePending, setGooglePending] = useState(false);
   const emailAuth = useSignInWithEmailPassword(api.auth);
@@ -24,14 +26,17 @@ export function LoginForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    if (attempts >= 3) {
+      setError("Too many attempts. Please try again later.");
+      return;
+    }
 
     try {
       const result = await emailAuth.signIn({ email, password });
       if (result.status === "complete") {
-        // Let the protected workspace layout route customers back to /app.
-        // Admin and staff accounts can enter their workspace directly.
         router.replace("/admin");
       } else {
+        setAttempts((a) => a + 1);
         setError(result.userError.error === "INVALID_CREDENTIALS"
           ? "Email or password is incorrect. Check your details and try again."
           : result.userError.error === "RATE_LIMITED"
@@ -39,6 +44,7 @@ export function LoginForm() {
             : "Unable to sign in. Check your details and try again.");
       }
     } catch {
+      setAttempts((a) => a + 1);
       setError("Unable to sign in right now. Check your connection and try again.");
     }
   }
@@ -69,11 +75,11 @@ export function LoginForm() {
           <span className="relative block"><Mail size={16} aria-hidden="true" className="pointer-events-none absolute top-[18px] left-3.5 text-[#77727A]" /><input id="login-email" name="email" type="email" autoComplete="username" required disabled={emailAuth.pending} value={email} onChange={(event) => setEmail(event.target.value)} className={`${fieldClass} pl-10`} /></span>
         </label>
         <label className={labelClass} htmlFor="login-password">Password
-          <span className="relative block"><LockKeyhole size={16} aria-hidden="true" className="pointer-events-none absolute top-[18px] left-3.5 text-[#77727A]" /><input id="login-password" name="password" type="password" autoComplete="current-password" required disabled={emailAuth.pending} value={password} onChange={(event) => setPassword(event.target.value)} className={`${fieldClass} pl-10`} /></span>
+          <span className="relative block"><LockKeyhole size={16} aria-hidden="true" className="pointer-events-none absolute top-[18px] left-3.5 text-[#77727A]" /><input id="login-password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required disabled={emailAuth.pending} value={password} onChange={(event) => setPassword(event.target.value)} className={`${fieldClass} pl-10 pr-10`} /><button type="button" onClick={() => setShowPassword((s) => !s)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute top-[18px] right-3 text-[#77727A] hover:text-[#A94F69]">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button></span>
         </label>
         <div className="-mt-1 text-right"><Link href="/forgot-password" className="text-xs font-bold text-[#A94F69] underline decoration-[#D9829A] underline-offset-4 hover:text-[#8E4259]">Forgot password?</Link></div>
         {error && <p role="alert" aria-live="assertive" className="rounded-xl border border-[#E8C7D0] bg-[#F7ECEF] p-3.5 text-sm leading-5 text-[#8E4259]">{error}</p>}
-        <button type="submit" disabled={emailAuth.pending} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D9829A] px-5 text-sm font-extrabold text-[#303039] shadow-[0_8px_18px_-10px_rgba(169,47,100,.8)] transition hover:-translate-y-0.5 hover:bg-[#CB738B] focus-visible:outline-[#A94F69] disabled:translate-y-0 disabled:opacity-60">
+        <button type="submit" disabled={emailAuth.pending || attempts >= 3} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D9829A] px-5 text-sm font-extrabold text-[#303039] shadow-[0_8px_18px_-10px_rgba(169,47,100,.8)] transition hover:-translate-y-0.5 hover:bg-[#CB738B] focus-visible:outline-[#A94F69] disabled:translate-y-0 disabled:opacity-60">
           {emailAuth.pending ? <><span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Logging in...</> : <>Log in <ArrowRight size={17} /></>}
         </button>
         <div className="flex items-center gap-3 py-1 text-[11px] font-semibold text-[#77727A] before:h-px before:flex-1 before:bg-[#E8E4E1] after:h-px after:flex-1 after:bg-[#E8E4E1]">OR</div>
