@@ -21,7 +21,7 @@ export default function Home() {
     <header className="sticky top-0 z-30 border-b border-[#E8E4E1] bg-[#F9F6F3]/95 backdrop-blur-xl">
       <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12" aria-label="Main navigation">
         <Link href="/" className="flex items-center gap-3" aria-label="Wash It Izzy home">
-          <span className="grid size-10 place-items-center rounded-2xl bg-[#D9829A] text-[#303039]"><Droplets size={20}/></span>
+          <span className="grid size-10 place-items-center rounded-2xl bg-[#D9829A] text-[#303039]"><img src="/logo.png" alt="Wash It Izzy" className="size-6 rounded" /></span>
           <span className="font-heading text-lg font-extrabold tracking-[-.04em]">Wash It <span className="text-[#A94F69]">Izzy</span></span>
         </Link>
         <div className="hidden items-center gap-8 text-sm font-semibold text-[#68636B] md:flex">

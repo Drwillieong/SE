@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     <div className="workspace-canvas min-h-screen md:grid md:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-[#E8E4E1] bg-[#FBF9F7]/90 px-4 py-6 backdrop-blur md:flex xl:px-5">
         <Link href="/admin" className="flex items-center gap-3 rounded-2xl px-2 py-1 font-heading text-base font-extrabold tracking-tight text-[#303039]">
-          <span className="grid size-10 place-items-center rounded-2xl bg-[#D9829A] text-[#303039] shadow-sm"><Droplets size={19}/></span>
+          <span className="grid size-10 place-items-center rounded-2xl bg-[#D9829A] text-[#303039] shadow-sm"><img src="/logo.png" alt="Wash It Izzy" className="size-6 rounded" /></span>
           <span>Wash It <span className="text-[#A94F69]">Izzy</span><span className="mt-0.5 block font-sans text-[10px] font-bold uppercase tracking-[.14em] text-[#8B858B]">Shop workspace</span></span>
         </Link>
 
@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <div className="min-w-0">
         <header className="sticky top-0 z-30 border-b border-[#E8E4E1] bg-[#F9F6F3]/95 backdrop-blur-xl">
           <div className="flex h-[62px] items-center justify-between px-4 sm:px-6">
-            <Link href="/admin" className="flex items-center gap-2 font-heading text-sm font-extrabold text-[#303039] md:hidden"><span className="grid size-8 place-items-center rounded-xl bg-[#D9829A] text-[#303039]"><Droplets size={16}/></span>Wash It <span className="-ml-2 text-[#A94F69]">Izzy</span></Link>
+            <Link href="/admin" className="flex items-center gap-2 font-heading text-sm font-extrabold text-[#303039] md:hidden"><span className="grid size-8 place-items-center rounded-xl bg-[#D9829A] text-[#303039]"><img src="/logo.png" alt="Wash It Izzy" className="size-5 rounded" /></span>Wash It <span className="-ml-2 text-[#A94F69]">Izzy</span></Link>
             <div className="hidden items-center gap-2 text-xs font-semibold text-[#8B858B] md:flex"><span>Shop workspace</span><span className="text-[#D0C9C5]">/</span><span className="text-[#48444C]">Operations</span></div>
             <div className="ml-auto flex items-center gap-2 sm:gap-3"><span className="hidden rounded-full bg-[#EEF1EB] px-3 py-1.5 text-[11px] font-bold text-[#5C6B55] sm:inline-flex">Admin workspace</span><NotificationBell admin/><LogoutButton/></div>
           </div>

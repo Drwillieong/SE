@@ -14,8 +14,8 @@ export function AuthShell({ children }: { children: ReactNode }) {
       <header className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" aria-label="Wash It Izzy home" className="group inline-flex items-center gap-2.5">
           <span className="grid size-10 place-items-center rounded-[14px] bg-[#D9829A] text-[#303039] shadow-[0_7px_18px_-9px_rgba(169,79,105,.35)] transition-transform group-hover:-rotate-6">
-            <Droplets size={20} strokeWidth={2.4} />
-          </span>
+              <img src="/logo.png" alt="Wash It Izzy" className="size-6 rounded" />
+            </span>
           <span className="font-heading text-[17px] font-extrabold tracking-[-.035em]">
             Wash It <span className="text-pink-700 dark:text-pink-300">Izzy</span>
           </span>

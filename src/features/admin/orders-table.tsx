@@ -26,7 +26,7 @@ function OrderActions({ order, onAdvance, onPickedUp, onMarkPaid }: {
       {order.paymentMethod === "cash" && order.paymentStatus === "unpaid" && (
         <button
           onClick={() => void onMarkPaid(order._id)}
-          className="inline-flex min-h-11 items-center rounded-lg border px-3.5 text-xs font-bold text-[#A94F69]"
+          className="inline-flex min-h-11 items-center rounded-lg border border-[#E8E4E1] px-3.5 text-xs font-bold text-[#A94F69]"
         >
           Mark as paid
         </button>
@@ -34,11 +34,11 @@ function OrderActions({ order, onAdvance, onPickedUp, onMarkPaid }: {
       {order.status === "picked_up" ? (
         <IntakeForm orderId={order._id} />
       ) : order.status === "approved" ? (
-        <button onClick={() => onPickedUp(order._id)} className="inline-flex min-h-11 items-center rounded-lg bg-pink-600 px-4 text-sm font-bold text-white">
+        <button onClick={() => onPickedUp(order._id)} className="inline-flex min-h-11 items-center rounded-lg bg-[#D9829A] px-4 text-sm font-bold text-[#303039]">
           Mark picked up
         </button>
       ) : advanceStages.includes(order.status) ? (
-        <button onClick={() => onAdvance(order._id)} className="inline-flex min-h-11 items-center rounded-lg bg-pink-600 px-4 text-sm font-bold text-white">
+        <button onClick={() => onAdvance(order._id)} className="inline-flex min-h-11 items-center rounded-lg bg-[#D9829A] px-4 text-sm font-bold text-[#303039]">
           Advance
         </button>
       ) : null}
@@ -81,7 +81,7 @@ export function OrdersTable() {
           <h1 className="font-heading text-2xl font-extrabold text-pink-700 sm:text-3xl">Orders</h1>
           <p className="mt-1 text-sm text-slate-500 sm:text-base">Track active laundry through every stage.</p>
         </div>
-        <Link href="/admin/orders/new" className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-pink-600 px-4 text-sm font-bold text-white sm:w-auto">
+        <Link href="/admin/orders/new" className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#D9829A] px-4 text-sm font-bold text-[#303039] sm:w-auto">
           New walk-in order
         </Link>
       </div>
@@ -91,7 +91,7 @@ export function OrdersTable() {
       {/* Mobile card list */}
       <div className="grid gap-3 md:hidden">
         {results?.map((order) => (
-          <article key={order._id} className="workspace-card rounded-2xl border bg-white p-4 dark:border-white/10 dark:bg-slate-900">
+          <article key={order._id} className="workspace-card rounded-2xl border border-[#E8E4E1] bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <strong className="text-pink-700">{order.orderNumber}</strong>
               <StatusBadge status={order.status} />
@@ -107,13 +107,13 @@ export function OrdersTable() {
             </div>
           </article>
         ))}
-        {results?.length === 0 && <p className="rounded-2xl border bg-white p-8 text-center text-slate-500">No active orders.</p>}
+        {results?.length === 0 && <p className="rounded-2xl border border-[#E8E4E1] bg-white p-8 text-center text-slate-500">No active orders.</p>}
       </div>
 
       {/* Desktop table */}
-      <div className="workspace-card hidden overflow-x-auto rounded-2xl border bg-white md:block dark:border-white/10 dark:bg-slate-900">
+      <div className="workspace-card hidden overflow-x-auto rounded-2xl border border-[#E8E4E1] bg-white md:block">
         <table className="w-full min-w-[900px] text-left text-sm">
-          <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800">
+          <thead className="sticky top-0 bg-[#F3EEEA]">
             <tr>
               {["Order", "Customer", "Pickup", "Loads", "Total", "Status", "Action"].map((label) => (
                 <th key={label} className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-pink-700">{label}</th>
@@ -122,7 +122,7 @@ export function OrdersTable() {
           </thead>
           <tbody>
             {results?.map((order) => (
-              <tr key={order._id} className="border-t align-top dark:border-white/10">
+              <tr key={order._id} className="border-t border-[#E8E4E1] align-top">
                 <td className="px-4 py-3 font-bold text-pink-700">{order.orderNumber}</td>
                 <td className="px-4 py-3">{order.addressSnapshot.fullName}</td>
                 <td className="px-4 py-3">{order.pickupDate}</td>
@@ -138,7 +138,7 @@ export function OrdersTable() {
       </div>
 
       {status === "CanLoadMore" && (
-        <button onClick={() => loadMore(25)} className="mt-4 inline-flex min-h-11 items-center rounded-xl border px-4 font-bold text-pink-700">
+        <button onClick={() => loadMore(25)} className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-[#E8E4E1] px-4 font-bold text-pink-700">
           Load more
         </button>
       )}

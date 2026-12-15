@@ -43,6 +43,7 @@ export const updateProfile=mutation({args:{firstName:v.string(),lastName:v.strin
   await ctx.db.patch(profile._id,{firstName,lastName,fullName,phone});await ctx.db.patch(user._id,{name:fullName});return null;
 }});
 
+export const updateAddress=mutation({args:{addressId:v.id("addresses"),label:v.string(),barangay:v.string(),street:v.string(),blockLot:v.optional(v.string()),landmark:v.optional(v.string())},returns:v.null(),handler:async(ctx,args)=>{const user=await requireUser(ctx);const profile=await ctx.db.query("customerProfiles").withIndex("by_user",q=>q.eq("userId",user._id)).unique();if(!profile)throw new Error("Complete onboarding first.");const address=await ctx.db.get(args.addressId);if(!address||address.customerId!==profile._id)throw new Error("Address not found.");await ctx.db.patch(args.addressId,{label:args.label,barangay:args.barangay,street:args.street,blockLot:args.blockLot,landmark:args.landmark});return null;}});
 export const createUser=internalMutation({
   args:{method:v.object({name:v.string(),profile:v.object({id:v.optional(v.string()),email:v.optional(v.string()),emailVerified:v.optional(v.boolean()),name:v.optional(v.string()),picture:v.optional(v.string())})})},
   returns:v.id("users"),

@@ -19,6 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Wash It Izzy | Laundry care made lovely",
   description: "Fresh, folded laundry without the fuss. Book pickup and delivery in Calamba City, Laguna.",
+  icons: { icon: "/logo.png", shortcut: "/logo.png", apple: "/logo.png" },
 };
 
 export const viewport: Viewport = {
