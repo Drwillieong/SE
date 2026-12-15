@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -19,6 +19,13 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Wash It Izzy | Laundry care made lovely",
   description: "Fresh, folded laundry without the fuss. Book pickup and delivery in Calamba City, Laguna.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#F9F6F3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

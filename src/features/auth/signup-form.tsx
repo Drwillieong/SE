@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -40,14 +40,14 @@ export function SignupForm() {
         const emailSetupMissing = /MAIL_MAILER|MAIL_HOST|MAIL_PORT|MAIL_USERNAME|MAIL_PASSWORD|MAIL_FROM_ADDRESS|MAIL_SCHEME|MAIL_ENCRYPTION/.test(causeMessage);
 
         setError(emailSetupMissing
-          ? "Account creation is unavailable because email verification isn’t configured. Please contact the shop administrator."
+          ? "Account creation is unavailable because email verification isnâ€™t configured. Please contact the shop administrator."
           : result.userError.error === "EMAIL_TAKEN"
             ? "An account with this email already exists. Log in or use a different email."
             : result.userError.error === "RATE_LIMITED"
               ? "Too many attempts. Please wait before trying again."
               : result.userError.error === "PASSWORD_TOO_SHORT"
                 ? "Choose a longer password."
-                : "We couldn’t create your account. Please try again or contact the shop administrator.");
+                : "We couldnâ€™t create your account. Please try again or contact the shop administrator.");
       }
     } catch {
       setError("Unable to create your account right now. Check your connection and try again.");
@@ -57,7 +57,7 @@ export function SignupForm() {
   return (
     <section aria-labelledby="signup-title">
       <p className="text-xs font-extrabold tracking-[.15em] text-pink-700 uppercase dark:text-pink-300">A brighter laundry day starts here</p>
-      <h1 id="signup-title" className="mt-2 font-heading text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Create your account</h1>
+      <h1 id="signup-title" className="mt-2 font-heading text-[28px] sm:text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Create your account</h1>
       <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Save your details and make your first pickup easy.</p>
 
       <form onSubmit={submit} className="mt-7 grid gap-4" aria-busy={auth.pending}>

@@ -30,7 +30,7 @@ export function LogoutButton() {
         onClick={logout}
         disabled={pending}
         aria-label={pending ? "Logging out" : "Log out"}
-        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#E8E4E1] bg-white px-3 text-sm font-bold text-[#68636B] transition hover:border-[#DDB7C1] hover:bg-[#F7ECEF] hover:text-[#71384A] disabled:opacity-60 sm:px-3.5"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-[#E8E4E1] bg-white px-3 text-sm font-bold text-[#68636B] transition hover:border-[#DDB7C1] hover:bg-[#F7ECEF] hover:text-[#71384A] disabled:opacity-60 sm:px-3.5"
       >
         {pending ? <span className="size-4 animate-spin rounded-full border-2 border-[#D8C5CA] border-t-[#A94F69]"/> : <LogOut size={16}/>}
         <span className="hidden sm:inline">{pending ? "Logging out" : "Log out"}</span>

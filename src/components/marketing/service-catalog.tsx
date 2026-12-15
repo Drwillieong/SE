@@ -22,7 +22,7 @@ export function ServiceCatalog() {
 
   return (
     <div className="mt-8">
-      <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Service categories">
+      <div className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Service categories">
         {tabs.map(([key, label, Icon]) => {
           const active = category === key;
           return (

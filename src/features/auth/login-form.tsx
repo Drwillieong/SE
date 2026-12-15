@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -61,7 +61,7 @@ export function LoginForm() {
   return (
     <section aria-labelledby="login-title">
       <p className="text-xs font-extrabold tracking-[.15em] text-pink-700 uppercase dark:text-pink-300">Good to see you again</p>
-      <h1 id="login-title" className="mt-2 font-heading text-[32px] leading-tight font-extrabold tracking-[-.04em] text-[#A94F69]">Welcome back</h1>
+      <h1 id="login-title" className="mt-2 font-heading text-[28px] sm:text-[32px] leading-tight font-extrabold tracking-[-.04em] text-[#A94F69]">Welcome back</h1>
       <p className="mt-2 text-sm leading-6 text-[#77727A]">Log in to book a pickup or check on your laundry.</p>
 
       <form onSubmit={submit} className="mt-7 grid gap-4" aria-busy={emailAuth.pending}>

@@ -36,15 +36,18 @@ export default async function CustomerLayout({ children }: { children: ReactNode
               Wash It <span className="-ml-2 text-[#A94F69]">Izzy</span>
             </Link>
             <div className="hidden items-center gap-2 text-xs font-semibold text-[#8B858B] md:flex"><span>Customer workspace</span><span className="text-[#D0C9C5]">/</span><span className="text-[#48444C]">My laundry</span></div>
-            <div className="ml-auto flex items-center gap-3">
+            <div className="ml-auto flex items-center gap-2 sm:gap-3">
               <span className="hidden rounded-full bg-[#EEF1EB] px-3 py-1.5 text-[11px] font-bold text-[#5C6B55] sm:inline-flex">Customer account</span>
               <NotificationBell/>
               <LogoutButton/>
             </div>
           </div>
-          <div className="border-t border-[#EEEAE7] px-3 py-2 md:hidden"><div className="overflow-x-auto"><CustomerNavigation compact/></div></div>
         </header>
         {children}
+        <div aria-hidden="true" className="h-[calc(3.5rem+env(safe-area-inset-bottom))] md:hidden" />
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8E4E1] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+          <CustomerNavigation bar/>
+        </div>
       </div>
     </div>
   );

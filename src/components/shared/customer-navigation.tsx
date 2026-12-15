@@ -12,8 +12,31 @@ const links = [
   { label: "Profile", href: "/app/profile", icon: UserRound },
 ];
 
-export function CustomerNavigation({ compact = false }: { compact?: boolean }) {
+export function CustomerNavigation({ compact = false, bar = false }: { compact?: boolean; bar?: boolean }) {
   const pathname = usePathname();
+
+  if (bar) {
+    return (
+      <nav aria-label="Customer" className="flex">
+        {links.map(({ label, shortLabel, href, icon: Icon }) => {
+          const active = href === "/app" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 px-1 py-1.5 transition ${active ? "text-[#8E4259]" : "text-[#918A90] hover:text-[#303039]"}`}
+            >
+              <span className={`grid size-8 place-items-center rounded-xl transition ${active ? "bg-[#F7ECEF] text-[#A94F69]" : ""}`}>
+                <Icon size={19} strokeWidth={1.9} />
+              </span>
+              <span className={`text-[10px] leading-none ${active ? "font-extrabold" : "font-bold"}`}>{shortLabel ?? label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    );
+  }
 
   return (
     <nav aria-label="Customer" className={compact ? "flex min-w-max gap-2" : "grid gap-1.5"}>

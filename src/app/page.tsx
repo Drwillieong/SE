@@ -17,7 +17,7 @@ const faqs = [
 ];
 
 export default function Home() {
-  return <main className="overflow-hidden bg-[#F9F6F3] text-[#303039]">
+  return <main className="overflow-x-clip bg-[#F9F6F3] text-[#303039]">
     <header className="sticky top-0 z-30 border-b border-[#E8E4E1] bg-[#F9F6F3]/95 backdrop-blur-xl">
       <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12" aria-label="Main navigation">
         <Link href="/" className="flex items-center gap-3" aria-label="Wash It Izzy home">
@@ -27,7 +27,7 @@ export default function Home() {
         <div className="hidden items-center gap-8 text-sm font-semibold text-[#68636B] md:flex">
           <a href="#services" className="hover:text-[#A94F69]">Services</a><a href="#how-it-works" className="hover:text-[#A94F69]">How it works</a><a href="#delivery" className="hover:text-[#A94F69]">Delivery areas</a><a href="#faq" className="hover:text-[#A94F69]">FAQs</a>
         </div>
-        <div className="flex items-center gap-2 sm:gap-4"><Link href="/login" className="rounded-xl px-3 py-2 text-sm font-bold hover:bg-white">Log in</Link><Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#D9829A] px-4 text-sm font-extrabold text-[#303039] shadow-sm hover:bg-[#CB738B] sm:px-5">Book a pickup <ArrowRight size={16}/></Link></div>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-4"><Link href="/login" className="inline-flex min-h-11 items-center rounded-xl px-2.5 text-sm font-bold hover:bg-white sm:px-3">Log in</Link><Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#D9829A] px-3.5 text-sm font-extrabold text-[#303039] shadow-sm hover:bg-[#CB738B] sm:px-5"><span className="hidden min-[430px]:inline">Book a pickup</span><span className="min-[430px]:hidden">Book</span> <ArrowRight size={16}/></Link></div>
       </nav>
     </header>
 
@@ -36,13 +36,13 @@ export default function Home() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-[.95fr_1.05fr] md:gap-10 md:py-20 lg:px-12 lg:py-24">
         <div className="max-w-xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D9D5C8] bg-white/75 px-3.5 py-2 text-xs font-bold text-[#5C6B55]"><MapPin size={14}/> Thoughtful laundry care in Calamba</p>
-          <h1 className="font-heading text-[2.7rem] leading-[1.04] font-extrabold tracking-[-.055em] sm:text-6xl lg:text-[4.45rem]">Laundry day,<br/><span className="text-[#A94F69]">made lovely.</span></h1>
+          <h1 className="font-heading text-[2.5rem] leading-[1.05] font-extrabold tracking-[-.055em] sm:text-6xl lg:text-[4.45rem]">Laundry day,<br/><span className="text-[#A94F69]">made lovely.</span></h1>
           <p className="mt-6 max-w-lg text-base leading-7 text-[#68636B] sm:text-lg sm:leading-8">Fresh, folded laundry without the fuss. We pick up from your doorstep and bring everything back ready to wear.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="inline-flex min-h-13 items-center gap-2 rounded-xl bg-[#D9829A] px-6 text-sm font-extrabold text-[#303039] shadow-[0_12px_24px_-14px_rgba(169,79,105,.65)] hover:-translate-y-0.5 hover:bg-[#CB738B]">Book a laundry service <ArrowRight size={17}/></Link><a href="#services" className="inline-flex min-h-13 items-center gap-2 rounded-xl border border-[#D7D1CD] bg-white/70 px-6 text-sm font-bold hover:border-[#D9829A]">Explore services <ArrowDown size={16}/></a></div>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-[#D9829A] px-6 text-sm font-extrabold text-[#303039] shadow-[0_12px_24px_-14px_rgba(169,79,105,.65)] hover:-translate-y-0.5 hover:bg-[#CB738B] sm:flex-none">Book a laundry service <ArrowRight size={17}/></Link><a href="#services" className="inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-xl border border-[#D7D1CD] bg-white/70 px-6 text-sm font-bold hover:border-[#D9829A] sm:flex-none">Explore services <ArrowDown size={16}/></a></div>
           <div className="mt-10 grid max-w-md grid-cols-3 gap-3 border-t border-[#DCD5D1] pt-6">
-            <div><p className="text-xs text-[#77727A]">Wash & fold</p><p className="mt-1 font-heading text-xl font-extrabold"><Money cents={17900}/><span className="text-xs font-semibold text-[#77727A]"> / load</span></p></div>
-            <div><p className="text-xs text-[#77727A]">Turnaround</p><p className="mt-1 flex items-center gap-1.5 font-heading text-lg font-extrabold"><Clock3 size={16} className="text-[#71836A]"/>24–48 hrs</p></div>
-            <div><p className="text-xs text-[#77727A]">Pickup from</p><p className="mt-1 font-heading text-xl font-extrabold">₱30</p></div>
+            <div><p className="text-xs text-[#77727A]">Wash & fold</p><p className="mt-1 font-heading text-lg font-extrabold sm:text-xl"><Money cents={17900}/><span className="text-xs font-semibold text-[#77727A]"> / load</span></p></div>
+            <div><p className="text-xs text-[#77727A]">Turnaround</p><p className="mt-1 flex items-center gap-1.5 font-heading text-base font-extrabold sm:text-lg"><Clock3 size={16} className="shrink-0 text-[#71836A]"/>24–48 hrs</p></div>
+            <div><p className="text-xs text-[#77727A]">Pickup from</p><p className="mt-1 font-heading text-lg font-extrabold sm:text-xl">₱30</p></div>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[600px] md:ml-auto">
@@ -83,7 +83,7 @@ export default function Home() {
             <p className="mt-2 text-sm leading-6 text-[#62565B] sm:text-base">Create an account and book your first pickup in minutes.</p>
           </div>
         </div>
-        <Link href="/signup" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-[#D9829A] px-6 text-sm font-extrabold text-[#303039] shadow-[0_10px_22px_-14px_rgba(142,66,89,.6)] transition hover:-translate-y-0.5 hover:bg-[#CB738B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E4259]">Book your pickup <ArrowRight size={17}/></Link>
+        <Link href="/signup" className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#D9829A] px-6 text-sm font-extrabold text-[#303039] shadow-[0_10px_22px_-14px_rgba(142,66,89,.6)] transition hover:-translate-y-0.5 hover:bg-[#CB738B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E4259] sm:w-auto">Book your pickup <ArrowRight size={17}/></Link>
       </div>
     </section>
 

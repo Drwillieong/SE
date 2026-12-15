@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -31,7 +31,7 @@ export function ForgotPasswordForm() {
   return (
     <section aria-labelledby="forgot-password-title">
       <p className="text-xs font-extrabold tracking-[.15em] text-pink-700 uppercase dark:text-pink-300">We&apos;ll help you back in</p>
-      <h1 id="forgot-password-title" className="mt-2 font-heading text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Reset your password</h1>
+      <h1 id="forgot-password-title" className="mt-2 font-heading text-[28px] sm:text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Reset your password</h1>
       <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Enter the email on your account and we&apos;ll send a secure reset link.</p>
       <form onSubmit={submit} className="mt-7 grid gap-4" aria-busy={pending}>
         <label htmlFor="recovery-email" className="block text-[13px] font-bold text-slate-800 dark:text-slate-200">Email address

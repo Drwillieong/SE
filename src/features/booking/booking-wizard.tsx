@@ -91,7 +91,7 @@ export function BookingWizard() {
   }
 
   return (
-    <div className="mx-auto grid min-h-[calc(100svh-68px)] w-full max-w-[1440px] content-start gap-5 px-4 py-5 pb-40 sm:px-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6 lg:px-8 lg:pb-8 xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="mx-auto grid min-h-[calc(100svh-68px)] w-full max-w-[1440px] content-start gap-5 px-4 py-5 pb-48 sm:px-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6 lg:px-8 lg:pb-8 xl:grid-cols-[minmax(0,1fr)_360px]">
       <header className="rounded-3xl border border-[#E8E4E1] bg-white p-5 shadow-sm sm:p-6 lg:col-span-2">
         <p className="text-xs font-bold uppercase tracking-widest text-[#A94F69]">Your laundry booking</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
@@ -99,7 +99,7 @@ export function BookingWizard() {
           <span className="hidden items-center gap-1.5 rounded-full bg-[#EEF1EB] px-3 py-1.5 text-xs font-bold text-[#5C6B55] sm:inline-flex"><Sparkles size={14}/> 5 simple steps</span>
         </div>
         <ol className="mt-6 grid grid-cols-5 gap-2" aria-label={`Step ${step + 1} of 5: ${stepNames[step]}`}>
-          {stepNames.map((name, index) => <li key={name} aria-current={step === index ? "step" : undefined} className="min-w-0"><div className={`h-1.5 rounded-full ${index <= step ? "bg-[#D9829A]" : "bg-[#EEEAE7]"}`}/><p className={`mt-2 truncate text-[10px] font-bold sm:text-xs ${index === step ? "text-[#8E4259]" : "text-[#77727A]"}`}>{name}</p></li>)}
+          {stepNames.map((name, index) => <li key={name} title={name} aria-current={step === index ? "step" : undefined} className="min-w-0"><div className={`h-1.5 rounded-full ${index <= step ? "bg-[#D9829A]" : "bg-[#EEEAE7]"}`}/><p className={`mt-2 truncate text-[10px] font-bold sm:text-xs ${index === step ? "text-[#8E4259]" : "hidden text-[#77727A] sm:block"}`}>{name}</p></li>)}
         </ol>
       </header>
 
@@ -158,7 +158,7 @@ export function BookingWizard() {
         <p className="mt-3 text-xs leading-5 text-[#8B858B]">Dry-cleaning prices may change after item inspection.</p>
       </aside>
 
-      <div className="fixed inset-x-0 bottom-14 z-10 border-t border-[#E8E4E1] bg-white/95 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_26px_-22px_rgba(48,48,57,.35)] backdrop-blur md:bottom-0 md:p-4 lg:static lg:col-start-1 lg:rounded-2xl lg:border lg:p-4">
+      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 border-t border-[#E8E4E1] bg-white/95 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_26px_-22px_rgba(48,48,57,.35)] backdrop-blur md:bottom-0 md:p-4 lg:static lg:col-start-1 lg:rounded-2xl lg:border lg:p-4">
         <div className="mx-auto flex w-full items-center justify-between gap-3"><div className="text-sm"><span className="block text-xs text-[#77727A] lg:hidden">Live estimate</span><strong className="lg:hidden">{quote ? <Money cents={quote.total}/> : "—"}</strong><strong className="hidden lg:block">Step {step + 1} of 5</strong></div><div className="flex gap-2">{step > 0 && <button onClick={() => setStep(step - 1)} className="min-h-11 rounded-xl border border-[#E8E4E1] px-4 py-2 font-bold">Back</button>}{step < 4 ? <button onClick={() => { setError(""); setStep(step + 1); }} disabled={step === 0 && chosen.length === 0 || step === 2 && Boolean(day?.full || day?.closed) || step === 3 && (!fullName.trim() || !phone.trim() || !isValidPhilippineMobile(phone) || (!addressId && (!address.street.trim() || !address.barangay.trim())))} className="min-h-11 rounded-xl bg-[#D9829A] px-5 py-2 font-bold text-[#303039] disabled:opacity-50">Continue</button> : <button onClick={submit} disabled={!quote} className="min-h-11 rounded-xl bg-[#D9829A] px-5 py-2 font-bold text-[#303039] disabled:opacity-50">Confirm pickup</button>}</div></div>
       </div>
     </div>

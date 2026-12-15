@@ -13,8 +13,31 @@ const links = [
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
-export function AdminNavigation({ compact = false }: { compact?: boolean }) {
+export function AdminNavigation({ compact = false, bar = false }: { compact?: boolean; bar?: boolean }) {
   const pathname = usePathname();
+
+  if (bar) {
+    return (
+      <nav aria-label="Shop management" className="flex">
+        {links.map(({ label, href, icon: Icon }) => {
+          const active = href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 px-1 py-1.5 transition ${active ? "text-[#8E4259]" : "text-[#918A90] hover:text-[#303039]"}`}
+            >
+              <span className={`grid size-8 place-items-center rounded-xl transition ${active ? "bg-[#F7ECEF] text-[#A94F69]" : ""}`}>
+                <Icon size={19} strokeWidth={1.9} />
+              </span>
+              <span className={`text-[10px] leading-none ${active ? "font-extrabold" : "font-bold"}`}>{label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    );
+  }
 
   return (
     <nav aria-label="Shop management" className={compact ? "flex min-w-max gap-2" : "grid gap-1.5"}>

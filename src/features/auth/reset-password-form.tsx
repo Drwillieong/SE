@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -58,7 +58,7 @@ export function ResetPasswordForm({ code }: { code: string }) {
   return (
     <section aria-labelledby="reset-password-title">
       <p className="text-xs font-extrabold tracking-[.15em] text-pink-700 uppercase dark:text-pink-300">One last step</p>
-      <h1 id="reset-password-title" className="mt-2 font-heading text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Choose a new password</h1>
+      <h1 id="reset-password-title" className="mt-2 font-heading text-[28px] sm:text-[32px] leading-tight font-extrabold tracking-[-.04em] text-slate-950 dark:text-white">Choose a new password</h1>
       <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Make it strong and easy for you to remember.</p>
       <form onSubmit={submit} className="mt-7 grid gap-4" aria-busy={state.pending}>
         <label htmlFor="new-password" className="block text-[13px] font-bold text-slate-800 dark:text-slate-200">New password
